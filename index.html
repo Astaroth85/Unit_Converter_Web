@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Unit Converter</title>
+        <link rel="stylesheet" href="./style.css" />
+        <script src="./script.js" defer></script>
+        <!-- FONT -->
+    </head>
+    <body>
+        <div class="container">
+            <h3>Unit Converter</h3>
+            <!-- Tab links -->
+            <div class="tab">
+                <button
+                    class="tablinks active"
+                    onclick="openCity(event, 'Length')"
+                >
+                    Length
+                </button>
+                <button class="tablinks" onclick="openCity(event, 'Weight')">
+                    Weight
+                </button>
+                <button
+                    class="tablinks"
+                    onclick="openCity(event, 'Temperature')"
+                >
+                    Temperature
+                </button>
+            </div>
+
+            <!-- Tab content -->
+            <!-- LENGTH CONVERSION TAB -->
+
+            <div id="Length" class="tabcontent" style="display: block">
+                <div class="inputSelection">
+                    <label for="length">Enter the length to convert</label
+                    ><br /><br />
+                    <input
+                        type="number"
+                        id="length"
+                        name="length"
+                    /><br /><br />
+                    <label for="inLength">Unit to convert from</label
+                    ><br /><br />
+                    <select id="inLength" name="inLength">
+                        <option value="cm">Cm</option>
+                        <option value="m">M</option>
+                        <option value="km">Km</option>
+                    </select>
+                    <br /><br />
+                    <label for="outLength">Unit to convert to</label
+                    ><br /><br />
+                    <select id="outLength" name="outLength">
+                        <option value="cm">Cm</option>
+                        <option value="m">M</option>
+                        <option value="km">Km</option></select
+                    ><br /><br />
+                    <button
+                        type="button"
+                        id="convertBtn"
+                        onclick="convertLength()"
+                    >
+                        Convert</button
+                    ><br /><br />
+                </div>
+                <!-- RESET BUTTON -->
+                <div class="resultSelection">
+                    <p id="lengthResult"></p>
+                    <button type="button" onclick="resetLength()">Reset</button>
+                </div>
+            </div>
+            <!-- WEIGHT CONVERSION TAB -->
+
+            <div id="Weight" class="tabcontent">
+                <div class="inputSelection">
+                    <label for="weight">Enter the weight to convert</label
+                    ><br /><br />
+                    <input
+                        type="number"
+                        id="weight"
+                        name="weight"
+                    /><br /><br />
+                    <label for="inWeight">Unit to convert from</label
+                    ><br /><br />
+                    <select id="inWeight" name="inWeight">
+                        <option value="gm">gm</option>
+                        <option value="lbs">lbs</option>
+                        <option value="kg">kg</option>
+                    </select>
+                    <br /><br />
+
+                    <label for="outWeight">Unit to convert to</label
+                    ><br /><br />
+                    <select id="outWeight" name="outWeight">
+                        <option value="gm">gm</option>
+                        <option value="lbs">lbs</option>
+                        <option value="kg">kg</option>
+                    </select>
+                    <br /><br />
+                    <button type="button" onclick="convertWeight()">
+                        Convert</button
+                    ><br /><br />
+                </div>
+                <div class="resultSelection">
+                    <p id="weightResult"></p>
+                    <button type="button" onclick="resetWeight()">Reset</button>
+                </div>
+            </div>
+            <!-- TEMPERATURE CONVERSION TAB -->
+            <div id="Temperature" class="tabcontent">
+                <div class="inputSelection">
+                    <label for="temperature"
+                        >Enter the temperature to convert:</label
+                    ><br /><br />
+                    <input type="number" id="temperature" name="temperature" />
+
+                    <br /><br />
+                    <label for="inTemperature">Unit to convert from</label
+                    ><br /><br />
+                    <select id="inTemperature" name="inTemperature">
+                        <option value="C">C</option>
+                        <option value="K">K</option>
+                        <option value="F">F</option>
+                    </select>
+                    <br /><br />
+
+                    <label for="outTemperature">Unit to convert to</label
+                    ><br /><br />
+                    <select id="outTemperature" name="outTemperature">
+                        <option value="C">C</option>
+                        <option value="K">K</option>
+                        <option value="F">F</option>
+                    </select>
+                    <br /><br />
+
+                    <button type="button" onclick="convertTemperature()">
+                        Convert</button
+                    ><br /><br />
+                </div>
+                <div class="resultSelection">
+                    <p id="temperatureResult"></p>
+                    <button type="button" onclick="resetTemperature()">
+                        Reset
+                    </button>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

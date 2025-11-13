@@ -1,0 +1,378 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap");
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 62.5%;
+}
+
+body {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 1.6rem;
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 2rem;
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease;
+}
+
+@media (prefers-color-scheme: dark) {
+    body {
+        background-color: #0f0f0f;
+        color: #e5e5e5;
+    }
+}
+
+@media (prefers-color-scheme: light) {
+    body {
+        background-color: #f8f9fa;
+        color: #1a1a1a;
+    }
+}
+
+.container {
+    background: var(--container-bg);
+    border-radius: 1.6rem;
+    box-shadow:
+        0 4px 6px rgba(0, 0, 0, 0.05),
+        0 10px 20px rgba(0, 0, 0, 0.08);
+    max-width: 50rem;
+    width: 100%;
+    overflow: hidden;
+}
+
+@media (prefers-color-scheme: dark) {
+    .container {
+        --container-bg: #1a1a1a;
+    }
+}
+
+@media (prefers-color-scheme: light) {
+    .container {
+        --container-bg: #ffffff;
+    }
+}
+
+.container h3 {
+    font-size: 2.8rem;
+    font-weight: 600;
+    padding: 3rem 3rem 2rem;
+    letter-spacing: -0.5px;
+}
+
+.tab {
+    display: flex;
+    border-bottom: 1px solid var(--border-color);
+    padding: 0 3rem;
+}
+
+@media (prefers-color-scheme: dark) {
+    .tab {
+        --border-color: #2a2a2a;
+    }
+}
+
+@media (prefers-color-scheme: light) {
+    .tab {
+        --border-color: #e5e5e5;
+    }
+}
+
+.tab button {
+    background: transparent;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    font-size: 1.5rem;
+    font-weight: 500;
+    padding: 1.2rem 2rem;
+    color: var(--tab-color);
+    transition: all 0.2s ease;
+    position: relative;
+    font-family: "Space Grotesk", sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+    .tab button {
+        --tab-color: #888;
+    }
+}
+
+@media (prefers-color-scheme: light) {
+    .tab button {
+        --tab-color: #666;
+    }
+}
+
+.tab button:hover {
+    color: var(--tab-hover-color);
+}
+
+@media (prefers-color-scheme: dark) {
+    .tab button:hover {
+        --tab-hover-color: #e5e5e5;
+    }
+}
+
+@media (prefers-color-scheme: light) {
+    .tab button:hover {
+        --tab-hover-color: #1a1a1a;
+    }
+}
+
+.tab button.active {
+    color: var(--tab-active-color);
+}
+
+@media (prefers-color-scheme: dark) {
+    .tab button.active {
+        --tab-active-color: #ffffff;
+    }
+}
+
+@media (prefers-color-scheme: light) {
+    .tab button.active {
+        --tab-active-color: #000000;
+    }
+}
+
+.tab button.active::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--accent-color);
+}
+
+@media (prefers-color-scheme: dark) {
+    .tab button.active::after {
+        --accent-color: #6366f1;
+    }
+}
+
+@media (prefers-color-scheme: light) {
+    .tab button.active::after {
+        --accent-color: #4f46e5;
+    }
+}
+
+.tabcontent {
+    display: none;
+    padding: 3rem;
+}
+
+.inputSelection,
+.resultSelection {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.resultSelection {
+    display: none;
+    text-align: center;
+}
+
+label {
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: var(--label-color);
+}
+
+@media (prefers-color-scheme: dark) {
+    label {
+        --label-color: #b0b0b0;
+    }
+}
+
+@media (prefers-color-scheme: light) {
+    label {
+        --label-color: #555;
+    }
+}
+
+input[type="number"],
+select {
+    width: 100%;
+    padding: 1.2rem 1.6rem;
+    font-size: 1.6rem;
+    font-family: "Space Grotesk", sans-serif;
+    border: 1px solid var(--input-border);
+    border-radius: 0.8rem;
+    background: var(--input-bg);
+    color: var(--input-color);
+    transition: all 0.2s ease;
+    outline: none;
+}
+
+@media (prefers-color-scheme: dark) {
+    input[type="number"],
+    select {
+        --input-border: #2a2a2a;
+        --input-bg: #0f0f0f;
+        --input-color: #e5e5e5;
+    }
+}
+
+@media (prefers-color-scheme: light) {
+    input[type="number"],
+    select {
+        --input-border: #d1d5db;
+        --input-bg: #ffffff;
+        --input-color: #1a1a1a;
+    }
+}
+
+input[type="number"]:focus,
+select:focus {
+    border-color: var(--input-focus-border);
+}
+
+@media (prefers-color-scheme: dark) {
+    input[type="number"]:focus,
+    select:focus {
+        --input-focus-border: #6366f1;
+    }
+}
+
+@media (prefers-color-scheme: light) {
+    input[type="number"]:focus,
+    select:focus {
+        --input-focus-border: #4f46e5;
+    }
+}
+
+button[type="button"] {
+    width: 100%;
+    padding: 1.4rem;
+    font-size: 1.6rem;
+    font-weight: 600;
+    font-family: "Space Grotesk", sans-serif;
+    border: none;
+    border-radius: 0.8rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: var(--button-bg);
+    color: var(--button-color);
+}
+
+@media (prefers-color-scheme: dark) {
+    button[type="button"] {
+        --button-bg: #6366f1;
+        --button-color: #ffffff;
+    }
+}
+
+@media (prefers-color-scheme: light) {
+    button[type="button"] {
+        --button-bg: #4f46e5;
+        --button-color: #ffffff;
+    }
+}
+
+button[type="button"]:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+}
+
+button[type="button"]:active {
+    transform: translateY(0);
+}
+
+.resultSelection button {
+    background: var(--reset-bg);
+    color: var(--reset-color);
+    margin-top: 1rem;
+}
+
+@media (prefers-color-scheme: dark) {
+    .resultSelection button {
+        --reset-bg: #2a2a2a;
+        --reset-color: #e5e5e5;
+    }
+}
+
+@media (prefers-color-scheme: light) {
+    .resultSelection button {
+        --reset-bg: #f3f4f6;
+        --reset-color: #1a1a1a;
+    }
+}
+
+.resultSelection button:hover {
+    background: var(--reset-hover-bg);
+    box-shadow: none;
+}
+
+@media (prefers-color-scheme: dark) {
+    .resultSelection button:hover {
+        --reset-hover-bg: #3a3a3a;
+    }
+}
+
+@media (prefers-color-scheme: light) {
+    .resultSelection button:hover {
+        --reset-hover-bg: #e5e7eb;
+    }
+}
+
+#lengthResult,
+#weightResult,
+#temperatureResult {
+    font-size: 2rem;
+    font-weight: 600;
+    padding: 2rem;
+    border-radius: 0.8rem;
+    background: var(--result-bg);
+    color: var(--result-color);
+}
+
+@media (prefers-color-scheme: dark) {
+    #lengthResult,
+    #weightResult,
+    #temperatureResult {
+        --result-bg: #0f0f0f;
+        --result-color: #e5e5e5;
+    }
+}
+
+@media (prefers-color-scheme: light) {
+    #lengthResult,
+    #weightResult,
+    #temperatureResult {
+        --result-bg: #f8f9fa;
+        --result-color: #1a1a1a;
+    }
+}
+
+@media (max-width: 768px) {
+    html {
+        font-size: 56.25%;
+    }
+
+    .container {
+        border-radius: 1.2rem;
+    }
+
+    .tab {
+        padding: 0 2rem;
+    }
+
+    .tab button {
+        padding: 1rem 1.5rem;
+        font-size: 1.4rem;
+    }
+
+    .tabcontent {
+        padding: 2rem;
+    }
+}
